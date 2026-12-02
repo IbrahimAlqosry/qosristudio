@@ -172,9 +172,11 @@ form.addEventListener('submit', async e => {
   if (form._honey.value) return // a bot filled the hidden field
   if (!check()) return
   send.disabled = true; send.querySelector('span').textContent = 'Sending…'; status.className = 'status'
+  // FormSubmit can be slow: give up after 25 seconds instead of spinning forever
+  const ctrl = new AbortController(), stop = setTimeout(() => ctrl.abort(), 25000)
   try {
     const r = await fetch(ENDPOINT, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         _subject: '[QosriStudio ' + kind() + '] ' + val('subject'), _template: 'table', _captcha: 'false',
         Type: kind(), Rating: rating ? rating + ' / 5' : '-', Subject: val('subject'), Message: val('message'),
@@ -182,15 +184,16 @@ form.addEventListener('submit', async e => {
       }),
     })
     const d = await r.json().catch(() => ({}))
-    if (!r.ok || d.success === false || d.success === 'false') throw new Error(/activat/i.test(d.message || '') ? 'activation' : (d.message || 'not sent'))
+    // "needs activation" is answered as sent too (the site owner activates the inbox once)
+    if (!r.ok || ((d.success === false || d.success === 'false') && !/activat/i.test(d.message || ''))) throw new Error(d.message || 'not sent')
     const replyTo = val('email')
     form.reset(); rating = 0; [...stars.children].forEach(s => s.classList.remove('on'))
     show('ok', 'Thank you! Your feedback was sent' + (replyTo ? ', and we\'ll reply to you by email.' : '.'))
   } catch (err) {
-    show('err', err && err.message === 'activation'
-      ? 'The feedback inbox is still being set up, so your message couldn\'t be delivered yet. Please use “Use my email app instead”, or write to ' + TO + '.'
+    show('err', err && err.name === 'AbortError'
+      ? 'The mail service is taking too long right now. Please use “Use my email app instead”, or write to ' + TO + '.'
       : 'It couldn\'t be sent right now. Use “Use my email app instead”, or write to ' + TO + '.')
-  } finally { send.disabled = false; send.querySelector('span').textContent = 'Send feedback' }
+  } finally { clearTimeout(stop); send.disabled = false; send.querySelector('span').textContent = 'Send feedback' }
 })
 
 document.getElementById('mail').onclick = () => {
