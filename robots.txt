@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ibrahimalqosry.github.io/qosristudio/sitemap.xml

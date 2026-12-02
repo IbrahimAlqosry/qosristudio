@@ -7,7 +7,21 @@
 <meta name="description" content="Code editor, Git, database studio, API generator and API client in one app for Windows, macOS and Linux. Try QosriStudio free for 60 days.">
 <meta property="og:title" content="QosriStudio: the all-in-one developer studio">
 <meta property="og:description" content="Editor, Git, databases, API generator and API client in one app. Free for 60 days.">
-<meta property="og:image" content="assets/home.webp">
+<meta property="og:image" content="https://ibrahimalqosry.github.io/qosristudio/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ibrahimalqosry.github.io/qosristudio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QosriStudio: the all-in-one developer studio">
+<meta name="twitter:description" content="Editor, Git, databases, API generator and API client in one app. Free for 60 days.">
+<meta name="twitter:image" content="https://ibrahimalqosry.github.io/qosristudio/assets/og.png">
+<link rel="canonical" href="https://ibrahimalqosry.github.io/qosristudio/">
+<link rel="alternate" hreflang="en" href="https://ibrahimalqosry.github.io/qosristudio/">
+<link rel="alternate" hreflang="ar" href="https://ibrahimalqosry.github.io/qosristudio/ar.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QosriStudio","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux","softwareVersion":"1.5.1","description":"Code editor, Git, database studio, API generator and API client in one desktop app.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"60-day free trial"},"url":"https://ibrahimalqosry.github.io/qosristudio/","image":"https://ibrahimalqosry.github.io/qosristudio/assets/og.png","screenshot":"https://ibrahimalqosry.github.io/qosristudio/assets/home.webp"}
+</script>
 <meta name="theme-color" content="#0b0b14">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
@@ -23,9 +37,11 @@
       <a href="#start">Getting started</a>
       <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
+      <a href="changelog.html">What's new</a>
       <a href="feedback.html">Feedback</a>
     </nav>
     <div class="grow"></div>
+    <a class="lang" href="ar.html" hreflang="ar" lang="ar" title="العربية">ع</a>
     <a class="btn sm" href="mailto:hema.ahmed1194@gmail.com?subject=QosriStudio">Contact</a>
     <a class="btn sm primary" href="#download">Download</a>
   </div>
@@ -44,8 +60,14 @@
         </a>
         <a class="btn lg" href="#start">How it works</a>
       </div>
-      <div class="meta"><span id="hero-dl-meta">Windows · macOS · Linux</span><span class="js-version">Version 1.5.0</span><a href="#download">Other platforms</a></div>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/home.webp" alt="QosriStudio home screen with recent projects, databases and tools" width="1920" height="1200" fetchpriority="high"></div>
+      <div class="meta"><span id="hero-dl-meta">Windows · macOS · Linux</span><span class="js-version">Version 1.5.1</span><a href="#download">Other platforms</a></div>
+      <div class="live" id="live">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span class="live-cap" id="live-cap">Home</span></div>
+          <div class="live-stage" id="live-stage"><img src="assets/home.webp" alt="QosriStudio home screen" width="1920" height="1200" fetchpriority="high" class="on"></div>
+          <div class="live-progress"><i id="live-bar"></i></div>
+        </div>
+        <div class="live-chips" id="live-chips"></div>
+      </div>
       <div class="stats">
         <div><b>15+</b><span>frameworks and databases</span></div>
         <div><b>1</b><span>app instead of ten</span></div>
@@ -185,6 +207,7 @@
           <details><summary>How to install</summary><ol>
             <li>Open the <code>.dmg</code> and drag QosriStudio to Applications.</li>
             <li>The first time, right-click QosriStudio and choose <b>Open</b>, then <b>Open</b> again (the trial isn't notarised yet). Or: System Settings → Privacy &amp; Security → <b>Open Anyway</b>.</li>
+            <li>Still says it's “damaged”? Open Terminal and run <code>xattr -cr /Applications/QosriStudio.app</code>, then open it again.</li>
             <li>Preview: database passwords are asked each time you connect instead of being saved.</li>
           </ol></details>
         </div>
@@ -205,7 +228,7 @@
         </div>
       </div>
       <div class="trial-strip">
-        <span><b>Version</b> <span class="js-version-n">1.5.0</span></span>
+        <span><b>Version</b> <span class="js-version-n">1.5.1</span></span>
         <span><b>Trial</b> 60 days from the first start</span>
         <span><b>Updates</b> the full version updates itself</span>
         <span><a href="https://github.com/IbrahimAlqosry/qosristudio/releases" target="_blank" rel="noopener" style="text-decoration:underline">All releases</a></span>
@@ -253,6 +276,8 @@
     <a href="#start">Getting started</a>
     <a href="#download">Download</a>
     <a href="feedback.html">Send feedback</a>
+    <a href="changelog.html">What's new</a>
+    <a href="ar.html" lang="ar">العربية</a>
     <a href="mailto:hema.ahmed1194@gmail.com?subject=QosriStudio">hema.ahmed1194@gmail.com</a>
     <span>© <span id="year"></span> QosriStudio</span>
   </div>
@@ -261,7 +286,7 @@
 <script>
 // ---- Downloads: the trial pre-release on GitHub. Update VERSION for a new trial.
 const REPO = 'IbrahimAlqosry/qosristudio' // public: website and installers only, no source code
-const VERSION = '1.5.0'
+const VERSION = '1.5.1'
 const TAG = 'trial-v' + VERSION
 const BASE = 'https://github.com/' + REPO + '/releases/download/' + TAG + '/'
 // Expected file names (the page also asks GitHub for the real list, in case they differ)
@@ -322,6 +347,39 @@ fetch('https://api.github.com/repos/' + REPO + '/releases/tags/' + TAG)
 document.querySelectorAll('.js-version').forEach(e => e.textContent = 'Version ' + VERSION)
 document.querySelectorAll('.js-version-n').forEach(e => e.textContent = VERSION)
 document.getElementById('year').textContent = new Date().getFullYear()
+
+// ---- Live preview at the top: the app's main screens, one after another
+const LIVE = [
+  { img: 'home.webp', chip: 'Home', cap: 'Home: projects, databases and tools' },
+  { img: 'editor.webp', chip: 'Code editor', cap: 'Code editor with IntelliSense and Git' },
+  { img: 'db-data.webp', chip: 'Database Studio', cap: 'Database Studio: edit data directly' },
+  { img: 'codefirst.webp', chip: 'New API', cap: 'New API, code first' },
+  { img: 'db-diagram.webp', chip: 'Diagrams', cap: 'Diagrams of every relation' },
+  { img: 'cherry.webp', chip: 'Git', cap: 'Git: copy commits between branches' },
+]
+;(() => {
+  const stage = document.getElementById('live-stage'), chips = document.getElementById('live-chips'), cap = document.getElementById('live-cap'), bar = document.getElementById('live-bar')
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let i = 0, timer = null
+  const imgs = LIVE.map((l, k) => {
+    if (k === 0) return stage.querySelector('img')
+    const im = document.createElement('img'); im.src = 'assets/' + l.img; im.alt = l.cap; im.width = 1920; im.height = 1200; im.loading = 'lazy'; stage.appendChild(im); return im
+  })
+  LIVE.forEach((l, k) => { const b = document.createElement('button'); b.textContent = l.chip; b.onclick = () => { go(k); restart() }; chips.appendChild(b) })
+  function go(k) {
+    i = (k + LIVE.length) % LIVE.length
+    imgs.forEach((im, j) => im.classList.toggle('on', j === i))
+    ;[...chips.children].forEach((c, j) => c.classList.toggle('on', j === i))
+    cap.textContent = LIVE[i].cap
+    bar.style.transition = 'none'; bar.style.width = '0'
+    if (!reduce) requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = 'width 4.5s linear'; bar.style.width = '100%' }))
+  }
+  function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 4500) }
+  const live = document.getElementById('live')
+  live.addEventListener('mouseenter', () => { clearInterval(timer); bar.style.transition = 'none' })
+  live.addEventListener('mouseleave', () => { go(i); restart() })
+  go(0); restart()
+})()
 
 // ---- Tour
 const TOUR = [

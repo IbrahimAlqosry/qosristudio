@@ -6,6 +6,8 @@
 <title>Feedback · QosriStudio</title>
 <meta name="description" content="Send suggestions, bug reports and questions about QosriStudio.">
 <meta name="theme-color" content="#0b0b14">
+<meta property="og:image" content="https://ibrahimalqosry.github.io/qosristudio/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <style>
@@ -52,6 +54,7 @@ textarea.in { min-height: 170px; resize: vertical; line-height: 1.5; }
       <a href="index.html#start">Getting started</a>
       <a href="index.html#download">Download</a>
       <a href="index.html#faq">FAQ</a>
+      <a href="changelog.html">What's new</a>
       <a href="feedback.html" style="color:var(--text)">Feedback</a>
     </nav>
     <div class="grow"></div>
@@ -127,6 +130,8 @@ textarea.in { min-height: 170px; resize: vertical; line-height: 1.5; }
     <div class="grow"></div>
     <a href="index.html#start">Getting started</a>
     <a href="index.html#download">Download</a>
+    <a href="changelog.html">What's new</a>
+    <a href="ar.html" lang="ar">العربية</a>
     <span>© <span id="year"></span> QosriStudio</span>
   </div>
 </footer>
@@ -177,12 +182,14 @@ form.addEventListener('submit', async e => {
       }),
     })
     const d = await r.json().catch(() => ({}))
-    if (!r.ok || d.success === false || d.success === 'false') throw new Error(d.message || 'not sent')
+    if (!r.ok || d.success === false || d.success === 'false') throw new Error(/activat/i.test(d.message || '') ? 'activation' : (d.message || 'not sent'))
     const replyTo = val('email')
     form.reset(); rating = 0; [...stars.children].forEach(s => s.classList.remove('on'))
     show('ok', 'Thank you! Your feedback was sent' + (replyTo ? ', and we\'ll reply to you by email.' : '.'))
-  } catch {
-    show('err', 'It couldn\'t be sent right now. Use “Use my email app instead”, or write to ' + TO + '.')
+  } catch (err) {
+    show('err', err && err.message === 'activation'
+      ? 'The feedback inbox is still being set up, so your message couldn\'t be delivered yet. Please use “Use my email app instead”, or write to ' + TO + '.'
+      : 'It couldn\'t be sent right now. Use “Use my email app instead”, or write to ' + TO + '.')
   } finally { send.disabled = false; send.querySelector('span').textContent = 'Send feedback' }
 })
 
