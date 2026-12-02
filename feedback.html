@@ -185,14 +185,14 @@ form.addEventListener('submit', async e => {
     })
     const d = await r.json().catch(() => ({}))
     // "needs activation" is answered as sent too (the site owner activates the inbox once)
-    if (!r.ok || ((d.success === false || d.success === 'false') && !/activat/i.test(d.message || ''))) throw new Error(d.message || 'not sent')
+    if (!r.ok || ((d.success === false || d.success === 'false') && !/activat/i.test(d.message || ''))) throw new Error(d.message || ('HTTP ' + r.status))
     const replyTo = val('email')
     form.reset(); rating = 0; [...stars.children].forEach(s => s.classList.remove('on'))
     show('ok', 'Thank you! Your feedback was sent' + (replyTo ? ', and we\'ll reply to you by email.' : '.'))
   } catch (err) {
     show('err', err && err.name === 'AbortError'
       ? 'The mail service is taking too long right now. Please use “Use my email app instead”, or write to ' + TO + '.'
-      : 'It couldn\'t be sent right now. Use “Use my email app instead”, or write to ' + TO + '.')
+      : 'It couldn\'t be sent right now. Use “Use my email app instead”, or write to ' + TO + '.' + (err && err.message ? ' (Reason: ' + err.message + ')' : ''))
   } finally { clearTimeout(stop); send.disabled = false; send.querySelector('span').textContent = 'Send feedback' }
 })
 
