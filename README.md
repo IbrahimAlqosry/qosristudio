@@ -2,7 +2,7 @@
 
 **The all-in-one developer studio**: code editor, Git, Database Studio, API generator (database first or code first), API client, running apps and phones, and a developer toolbox, in one desktop app.
 
-### [Website and downloads →](https://ibrahimalqosry.github.io/qosristudio/)
+### [Website and downloads →](https://qosristudio-site.vercel.app/)
 
 **Free for 60 days**, every feature, no account. Installers for Windows, macOS (preview) and Linux (preview) are on the [Releases](https://github.com/IbrahimAlqosry/qosristudio/releases) page.
 
