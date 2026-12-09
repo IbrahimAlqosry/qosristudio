@@ -1,0 +1,65 @@
+# Builds QosriStudio installers here, in the public repo, where GitHub Actions minutes are free (macOS included),
+# and uploads them to the release with the same tag. The code stays private: it is fetched with a read-only token
+# (secret PRIVATE_REPO_TOKEN) and never published; only the installers are.
+# Run it from the Actions tab: "Build installers" → Run workflow → the tag (like v1.8.4) and which systems.
+name: Build installers
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build (like v1.8.4). The release must already exist here.'
+        required: true
+      systems:
+        description: 'mac, win, linux, or all'
+        required: true
+        default: 'mac'
+      account:
+        description: 'Sign-in edition (1 = yes; leave 1 for normal releases)'
+        required: false
+        default: '1'
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          SYSTEMS: ${{ github.event.inputs.systems }}
+        run: |
+          all='[{"os":"macos-latest","target":"mac"},{"os":"windows-latest","target":"win"},{"os":"ubuntu-latest","target":"linux"}]'
+          case "$SYSTEMS" in
+            all) m="$all" ;;
+            mac) m='[{"os":"macos-latest","target":"mac"}]' ;;
+            win) m='[{"os":"windows-latest","target":"win"}]' ;;
+            linux) m='[{"os":"ubuntu-latest","target":"linux"}]' ;;
+            *) echo "systems must be mac, win, linux or all"; exit 1 ;;
+          esac
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Fetch the code (private repo, read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: IbrahimAlqosry/endpointstudio
+          ref: ${{ github.event.inputs.tag }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          persist-credentials: false
+      - uses: ./.github/actions/build
+        with:
+          target: ${{ matrix.target }}
+          artifact: QosriStudio-${{ matrix.target }}
+          publish_tag: ${{ github.event.inputs.tag }}
+          token: ${{ github.token }}
