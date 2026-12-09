@@ -1,0 +1,50 @@
+# Builds the Smart Maintenance demo APK (sdk/flutter/smart_maintenance/example, MIT) here, where GitHub Actions
+# minutes are free. The code is fetched read-only with secret PRIVATE_REPO_TOKEN and not published; the APK is kept
+# as a short-lived workflow artifact (1 day) and then moved to its private release.
+# Run it from the Actions tab: "Build SM demo APK" → Run workflow → the commit or branch (like main).
+name: Build SM demo APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Commit, tag or branch of the private repo to build (like main)'
+        required: true
+        default: 'main'
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Fetch the code (private repo, read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: IbrahimAlqosry/endpointstudio
+          ref: ${{ github.event.inputs.ref }}
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: sdk/flutter
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
+      - name: Build the APK
+        working-directory: sdk/flutter/smart_maintenance/example
+        run: |
+          flutter pub get
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/sm-demo.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sm-demo-apk
+          path: sm-demo.apk
+          retention-days: 1
